@@ -60,13 +60,55 @@ editing the manifest and re-uploading the package, not typing in this field. Alr
 
 ### Description
 
-Same body copy as `store/amo-listing.md`'s **Description** section, minus the ZEN SPACES paragraph —
-Edge, like Chrome, has no API for hiding tabs, so that paragraph describes nothing an Edge user can
-see (the behaviour still ships in this build). Partner Center has no separate length limit worth
-trimming for.
+*Paste as it stands. Microsoft objects to listings that mention other browsers, so this is a separate
+copy of `store/amo-listing.md`'s description rather than a pointer to it: keep the two in step, and
+name no other browser here.*
 
-In the SELECTING section, change "the tab's own right-click menu" to "the toolbar icon's right-click
-menu": only Firefox lets an extension add to the tab's menu.
+```text
+Tab Marshal puts a tab strip back in order, keeps duplicates under control, and reloads tabs in bulk.
+
+SORTING
+
+Sort by registrable domain (news.bbc.co.uk becomes bbc.co.uk), full hostname, whole URL, host + path, tab title, when the tab was last used, or a regular expression. Add a second criterion to break ties, each with its own order, so "domain A-Z, then most recently used first" is one click. Comparison is case-insensitive and digit-aware, so page2 comes before page10.
+
+With a regular expression, the first capture group becomes the sort key — /browse/([A-Z]+-\d+) groups a wall of issue tabs by project. Tabs that do not match are parked at the end rather than scattered.
+
+TAB GROUPS
+
+Tab groups must stay contiguous in the strip, so each group is moved as a single block. Sort inside groups, sort the groups themselves, or leave groups untouched and tidy only the loose tabs. Groups can be mixed in with loose tabs, pushed to the front, or pushed to the end, and ordered by their contents, name, colour or size. Pinned tabs stay pinned and stay at the front.
+
+Sorting is undoable — one click restores the order from immediately before.
+
+SELECTING
+
+Every other panel does something to the tabs it picks. Select picks them and stops, leaving them highlighted in the tab strip so the browser's own right-click menu can take over — move to a new window, add to a group, bookmark, close, whatever it offers for a multi-tab selection. Pick by the same filter Reload uses, by tab group, by everything, or by "the duplicate copies". Invert the filter to select everything that does not match.
+
+Most of this is also on the toolbar icon's right-click menu, including "select every tab from this site".
+
+AUTO-GROUP
+
+Build a list of rules — domain, hostname, URL, host + path or title, matched by contains / equals / starts with / regex — each pointing at a named, coloured tab group. Rules are checked top to bottom; the first match decides a tab's group, and a tab that matches nothing is left alone. Turn on "automatically group new tabs as they open" to have it happen live, or leave it off and press "Group tabs now" whenever you want. Either way it only ever adds tabs to the group their rule points at — it never pulls a tab out of a group you put it in by hand.
+
+DUPLICATES
+
+Find duplicates lists what would close before anything closes. Match on the exact URL, ignoring the #fragment, ignoring the query string too, or on host and path alone. Keep the leftmost, rightmost or most recently used copy. Pinned tabs, grouped tabs and tabs playing audio can be protected, and a protected tab is never the one that closes.
+
+The watch goes further and catches duplicates as they open: close the new tab, close the old one, or switch to the copy you already had and optionally reload it. It is off by default, judges each new tab once, and never closes a protected tab or a tab that is alone in its window. It stays quiet after a session restore, so reopening a saved session never deletes tabs you meant to keep.
+
+RELOAD
+
+Reload the active tab, its tab group, every tab, or every tab matching a filter on domain, hostname, URL, path or title. Hard-reload past the cache, skip pinned tabs, leave sleeping tabs asleep, and stagger the batch so sixty tabs do not hit the network at once.
+
+EXTRAS
+
+Ten themes, including light, dark, and browser-matching variants of Catppuccin, Nord and Dracula. Keyboard shortcuts for sorting, closing duplicates and reloading.
+
+PRIVACY
+
+No host permissions, no content scripts, and nothing about your browsing is sent anywhere. The only outbound requests are the favicons shown in the duplicate and reload lists, loaded from each site's own address with no referrer and no cookies.
+
+Open source under the MIT licence: https://github.com/elpapimango/tab-marshal
+```
 
 ### Category
 
@@ -115,7 +157,7 @@ content as the other two listings, plus what changed in this version:
 
     The source is plain ES modules, unminified and dependency-free. The uploaded zip matches the
     repository at the tagged commit except for manifest.json, where the packaging script removes
-    background.scripts, a key only Firefox uses.
+    background.scripts, which is not allowed in an Edge package.
 
     Changes in 1.7.0, all within the existing permissions and using no new APIs. The sort panel has a
     second "Order by" list for the "Then by" key, stored as one new boolean setting

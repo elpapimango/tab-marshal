@@ -30,6 +30,9 @@ separate character limit worth trimming for. CWS accepts plain paragraphs the sa
 hidden tab — has nothing to act on in Chrome, which has no API for hiding tabs. The behaviour still
 ships in this build; it is the listing copy that would only confuse a Chrome reader.
 
+**Change "the tab's own right-click menu" to "the toolbar icon's right-click menu"** in the SELECTING
+section. Only Firefox lets an extension add to the tab's menu.
+
 ### Category
 
 **Productivity**
@@ -73,7 +76,7 @@ purpose plainly.*
 | `tabs` | Core to the extension's purpose: read each tab's URL, title and state to sort, filter, select and reload tabs, and move/close tabs the user asks it to act on. |
 | `tabGroups` | Read existing tab groups so sorting can keep them contiguous, and create/name/colour tab groups for the Auto-group feature. |
 | `storage` | Persist the user's sort options, Auto-group rules, duplicate-match settings and chosen theme, and hold a one-shot undo snapshot in session storage. |
-| `contextMenus` | Adds the equivalent actions to the toolbar icon's and a tab's right-click menu, so they don't require opening the popup. |
+| `contextMenus` | Adds the equivalent actions to the toolbar icon's right-click menu, so they don't require opening the popup. |
 
 ### Are you using remote code?
 

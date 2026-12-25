@@ -65,6 +65,9 @@ Edge, like Chrome, has no API for hiding tabs, so that paragraph describes nothi
 see (the behaviour still ships in this build). Partner Center has no separate length limit worth
 trimming for.
 
+In the SELECTING section, change "the tab's own right-click menu" to "the toolbar icon's right-click
+menu": only Firefox lets an extension add to the tab's menu.
+
 ### Category
 
 **Productivity**

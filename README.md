@@ -331,11 +331,12 @@ open that page, the address is shown for copying instead.
 
 ## Menu
 
-The same menu hangs off two places: the toolbar icon, and a **right-click on any tab**. It offers
+The menu hangs off the toolbar icon and, on Firefox only, a **right-click on any tab**. It offers
 the saved sort, one-off sorts by domain, hostname, URL, title and last accessed, four ways to
 select, grouping tabs by the saved rules, closing duplicates, reloading, and undo.
 
-Three entries act on the tab you right-clicked rather than the active one:
+Three entries act on the tab you right-clicked rather than the active one (from the toolbar icon,
+and so always on Chrome and Edge, that is the active tab):
 
 | Entry | Acts on |
 | --- | --- |

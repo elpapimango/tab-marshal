@@ -2,11 +2,11 @@
 
 Known work, deliberately not done. Nothing here is blocking and nothing is user-visible.
 
-Last reviewed: 2026-12-25, at 1.7.0.
+Last reviewed: 2026-12-25, at 1.7.1.
 
-## Before the 1.7.0 store submission
+## Before the 1.7.1 store submission
 
-- [ ] **Upload the 1.7.0 zips**: `-firefox` to AMO, `-chromium` to the Chrome Web Store and Partner
+- [ ] **Upload the 1.7.1 zips**: `-firefox` to AMO, `-chromium` to the Chrome Web Store and Partner
       Center. The
       release notes and the reviewer / certification text are written in `store/`.
 

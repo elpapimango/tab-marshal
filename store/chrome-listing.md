@@ -101,14 +101,14 @@ is collected in the first place.
 
 ---
 
-## Version notes (1.7.0)
+## Version notes (1.7.1)
 
 **The Chrome Web Store has no release-notes field.** Neither the listing nor the update flow shows
 per-version notes to users; Google's own guidance is to fold an update log into the detailed
 description if you want one.
 
-1.7.0 is visible on Chrome: each of the two sort keys now has its own order, and Last
-accessed offers chronological and reverse chronological. No new permissions.
+1.7.1 is visible on Chrome: the popup's tab labels no longer overlap when the browser's text is
+larger than default. No new permissions.
 
 ---
 
@@ -121,7 +121,6 @@ offers. Same content as AMO's reviewer notes, plus what changed in this version:
     repository at the tagged commit except for manifest.json, where the packaging script removes
     background.scripts, a key only Firefox uses.
 
-    Changes in 1.7.0, all within the existing permissions and using no new APIs. The sort panel has a
-    second "Order by" list for the "Then by" key, stored as one new boolean setting
-    (secondaryDescending, default false, which is the previous behaviour). The labels of both order
-    lists change to chronological wording when the key is Last accessed.
+    Changes in 1.7.1, all within the existing permissions and using no new APIs. A stylesheet fix
+    in the popup: its six tab labels had equal fixed widths and overlapped when the browser's text
+    was larger than default. They are now sized from their labels and wrap if needed.

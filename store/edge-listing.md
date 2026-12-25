@@ -136,13 +136,13 @@ user-generated content, no ads, and no data collection, so it should clear the l
 
 ---
 
-## Version notes (1.7.0)
+## Version notes (1.7.1)
 
 **Partner Center has no release-notes field either.** The submission is Packages / Availability /
 Properties / Privacy / Store listings / Age ratings, and none of them take per-version notes.
 
-1.7.0 is visible on Edge: each of the two sort keys now has its own order, and Last
-accessed offers chronological and reverse chronological. No new permissions.
+1.7.1 is visible on Edge: the popup's tab labels no longer overlap when the browser's text is
+larger than default. No new permissions.
 
 What Partner Center does have is **Notes for certification**, and Microsoft explicitly asks that an
 update include "information about the changes made to the extension" there. The paragraph below
@@ -159,7 +159,6 @@ content as the other two listings, plus what changed in this version:
     repository at the tagged commit except for manifest.json, where the packaging script removes
     background.scripts, which is not allowed in an Edge package.
 
-    Changes in 1.7.0, all within the existing permissions and using no new APIs. The sort panel has a
-    second "Order by" list for the "Then by" key, stored as one new boolean setting
-    (secondaryDescending, default false, which is the previous behaviour). The labels of both order
-    lists change to chronological wording when the key is Last accessed.
+    Changes in 1.7.1, all within the existing permissions and using no new APIs. A stylesheet fix
+    in the popup: its six tab labels had equal fixed widths and overlapped when the browser's text
+    was larger than default. They are now sized from their labels and wrap if needed.

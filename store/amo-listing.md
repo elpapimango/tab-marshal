@@ -100,10 +100,18 @@ statement that the add-on transmits no user data. Leave the field blank unless A
 - Support site: `https://github.com/elpapimango/tab-marshal/issues`
 - Support email: optional. Anything entered here is public.
 
-## Version notes (1.7.0)
+## Version notes (1.7.1)
 
 *Paste into the Release Notes field. Plain text; AMO also accepts simple HTML if you'd rather
 bold the headings.*
+
+    Popup tabs no longer overlap
+
+    If your browser's text was larger than default, the labels along the top of the popup ran into
+    each other ("Duplicates" into "Reload"). Each tab is now sized to fit its label, and the row
+    wraps onto a second line if it has to.
+
+Previous release (1.7.0):
 
     A separate order for each sort key
 
@@ -115,32 +123,6 @@ bold the headings.*
     Reverse chronological (newest first) instead of Ascending and Descending.
 
     Saved settings carry over unchanged.
-
-Previous release (1.6.0):
-
-    Faster sorting, settings that cannot get lost, and cookieless icons
-
-    Sorting a big window used to move tabs one at a time, and you could watch the strip churn its way
-    through them. Tabs going to neighbouring positions now move together, so a few hundred tabs is a
-    handful of operations instead of a few hundred.
-
-    Settings were written on every keystroke, and the browser's sync storage allows 120 writes a
-    minute — typing a filter at any normal speed went over the limit, and the setting was silently
-    lost. Writes now wait for you to stop typing, and if one still fails the popup says so instead of
-    quietly dropping it.
-
-    Three fixes to things acting on their own. Two tabs opening in the same instant could leave one of
-    them unrecognised as new, so Auto-Group skipped it and the duplicate check never ran on it. A URL
-    written with an explicit port — https://example.com:80/ — was treated as the same address as the
-    one without, so one of the two tabs could be closed as a duplicate when it was not. And
-    Auto-Group no longer touches a tab in a popup window opened by a web app.
-
-    The favicons in the Duplicates and Reload lists are now requested without cookies, so a site you
-    are signed in to can no longer tell that your account opened the popup. Sites that do not allow
-    anonymous requests show a coloured initial instead of their icon.
-
-    Also: a filter or sort pattern is no longer run against more than the first 2048 characters of a
-    page's title, so a page cannot stall the extension with a very long one.
 
 ## Screenshots
 
@@ -163,7 +145,8 @@ renumbered around `3-group.png`. Neither 1.5.0 nor 1.5.1 changed a panel these s
 visible addition is the Sort panel's "Zen detected" line, which appears on Zen alone and so is absent
 from shots captured on Chromium, and 1.5.1 has no UI at all.
 
-`1-sort.png`, `4-duplicates.png` and `5-reload.png` were recaptured for 1.7.0. Sites that refuse an
+All nine were recaptured for 1.7.1, whose tab spacing differs. The taller panels (Group,
+Duplicates, Config) are captured with the popup's height cap lifted so they show in full. Sites that refuse an
 anonymous favicon request show a coloured initial in these, as they do in the extension.
 
 ## Notes for the reviewer

@@ -60,3 +60,14 @@ test('classes used on hideable rows do set display, which is why the rule is nee
   // above would be stale — so assert the hazard actually exists.
   assert.match(CSS, /\.row\s*\{[^}]*display:\s*flex/, '.row no longer sets display');
 });
+
+test('nav tabs are never narrower than their labels', () => {
+  // A browser's minimum font size overrides the 11px below, so no fixed share of
+  // the row is safe: at 16px "Duplicates" ran into "Reload" in Edge. Each tab
+  // has to be sized from its label, and the row has to wrap when that runs out.
+  const nav = CSS.match(/\.tabs\s*\{([^}]*)\}/)[1];
+  const button = CSS.match(/\.tab-btn\s*\{([^}]*)\}/)[1];
+  assert.match(nav, /flex-wrap:\s*wrap/);
+  assert.match(button, /flex:\s*1 0 auto/);
+  assert.doesNotMatch(button, /min-width:\s*0/);
+});

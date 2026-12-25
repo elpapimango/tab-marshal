@@ -333,24 +333,23 @@ body {
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 0 12px;
   border-bottom: 1px solid var(--line);
 }
 
 .tab-btn {
-  /* Equal shares of the row, so the underline of each tab is the same width. */
-  flex: 1 1 0;
-  min-width: 0;
+  /*
+   * Sized from the label, sharing out what is left. Equal fixed shares overlap
+   * as soon as the browser's minimum font size overrides the one set here.
+   */
+  flex: 1 0 auto;
   appearance: none;
   border: 0;
   background: none;
   color: var(--muted);
-  /*
-   * Six tabs in a 400px popup leaves ~61px each. "Duplicates" needs 57px at
-   * 12px, which spills into the padding and leaves the labels touching, so the
-   * nav runs a step smaller than the body text.
-   */
+  /* A step smaller than the body text, so six labels do not touch. */
   padding: 7px 2px;
   font: inherit;
   font-size: 11px;

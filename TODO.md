@@ -6,8 +6,6 @@ Last reviewed: 2026-12-25, at 1.7.0.
 
 ## Before the 1.7.0 store submission
 
-- [ ] **Recapture `4-duplicates.png` and `5-reload.png`** (outstanding since 1.6.0): favicons are
-      fetched without cookies, so some sample sites show a monogram instead.
 - [ ] **Upload `dist/tab-marshal-1.7.0.zip`** to AMO, the Chrome Web Store and Partner Center. The
       release notes and the reviewer / certification text are written in `store/`.
 

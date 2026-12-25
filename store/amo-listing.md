@@ -163,10 +163,8 @@ renumbered around `3-group.png`. Neither 1.5.0 nor 1.5.1 changed a panel these s
 visible addition is the Sort panel's "Zen detected" line, which appears on Zen alone and so is absent
 from shots captured on Chromium, and 1.5.1 has no UI at all.
 
-**Recapture `4-duplicates.png` and `5-reload.png` before submitting 1.6.0.** Both show rows of
-favicons, and 1.6.0 requests those without cookies — any site in the sample session that does not
-allow anonymous requests now shows a coloured initial instead. The existing shots are not wrong about
-the layout, but they no longer match what a fresh run produces. No other panel is affected.
+`1-sort.png`, `4-duplicates.png` and `5-reload.png` were recaptured for 1.7.0. Sites that refuse an
+anonymous favicon request show a coloured initial in these, as they do in the extension.
 
 ## Notes for the reviewer
 

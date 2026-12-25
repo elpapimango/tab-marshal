@@ -3,7 +3,7 @@
 Copy-paste source for the AMO submission form. Nothing here ships in the extension.
 
 Submit at <https://addons.mozilla.org/developers/addon/submit/distribution>.
-Upload `dist/tab-marshal-<version>.zip`, built with `npm run package`.
+Upload `dist/tab-marshal-<version>-firefox.zip`, built with `npm run package`.
 
 ---
 
@@ -176,4 +176,4 @@ Not required, but this saves a round trip:
     manifest.json intentionally declares both background.service_worker and background.scripts. This
     is the documented cross-browser pattern; Firefox uses scripts and ignores the worker. web-ext
     lint reports it as a warning for that reason. The same folder is also loaded unpacked in Chrome
-    and Edge.
+    and Edge, whose store zip is built without the scripts key.

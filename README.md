@@ -413,9 +413,15 @@ npm run icons:menu   # context-menu SVGs, both colour schemes
 npm run package
 ```
 
-Writes `dist/tab-marshal-<version>.zip` with `manifest.json` at the root — a zip that nests
-everything inside a folder is rejected by both stores. Only runtime files go in; tests, tools and
-docs are left out. The archive is reproducible: entries are added in a fixed order with a fixed
+Writes two archives with `manifest.json` at the root — a zip that nests everything inside a folder
+is rejected by the stores:
+
+- `dist/tab-marshal-<version>-chromium.zip` for the Chrome Web Store and Edge Add-ons
+- `dist/tab-marshal-<version>-firefox.zip` for addons.mozilla.org
+
+They differ only in the manifest: the Chromium one has no `background.scripts`, because Edge rejects
+a Manifest V3 package that has it. Only runtime files go in; tests, tools and docs are left out. The
+archives are reproducible: entries are added in a fixed order with a fixed
 timestamp, so the same source always produces identical bytes.
 
 Check it against Mozilla's validator before submitting:

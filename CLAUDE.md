@@ -10,7 +10,7 @@ auto-groups by rule, and reloads in bulk. One codebase runs unpacked on Chrome, 
 Zen.
 
 **No dependencies and no build step.** Plain ES modules, loaded as-is by the browser. The published
-zip is the source. Do not introduce a bundler, a transpiler, or an npm dependency without asking —
+zips are the source, bar the one manifest key the Chromium zip drops. Do not introduce a bundler, a transpiler, or an npm dependency without asking —
 "what you can read in the repository is what runs" is a claim PRIVACY.md makes to users.
 
 ## Layout
@@ -103,8 +103,9 @@ second) and three `UNSAFE_VAR_ASSIGNMENT` from the dynamic imports in tests, whi
    so their change summary goes in the reviewer / certification notes instead. Say plainly when a
    release is a no-op on Chromium (several have been) and when it is not.
 3. Recapture any screenshot in `store/screenshots/` that a visible change affects.
-4. `npm run package` → `dist/tab-marshal-<version>.zip`, reproducible and byte-identical for the same
-   source. `dist/` is gitignored; the zip is not committed.
+4. `npm run package` → `dist/tab-marshal-<version>-chromium.zip` (Chrome and Edge, without
+   `background.scripts`, which Edge rejects) and `-firefox.zip` (AMO), both reproducible and
+   byte-identical for the same source. `dist/` is gitignored; the zips are not committed.
 5. Annotated tag, message `Tab Marshal X.Y.Z`.
 6. `git push origin main --follow-tags`.
 

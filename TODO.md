@@ -6,7 +6,8 @@ Last reviewed: 2026-12-25, at 1.7.0.
 
 ## Before the 1.7.0 store submission
 
-- [ ] **Upload `dist/tab-marshal-1.7.0.zip`** to AMO, the Chrome Web Store and Partner Center. The
+- [ ] **Upload the 1.7.0 zips**: `-firefox` to AMO, `-chromium` to the Chrome Web Store and Partner
+      Center. The
       release notes and the reviewer / certification text are written in `store/`.
 
 ## Still deferred

@@ -2,7 +2,7 @@
 
 Copy-paste source for the Chrome Web Store Developer Dashboard. Nothing here ships in the
 extension. Submit at <https://chrome.google.com/webstore/devconsole>, upload
-`dist/tab-marshal-<version>.zip`, built with `npm run package`.
+`dist/tab-marshal-<version>-chromium.zip`, built with `npm run package`.
 
 ---
 
@@ -114,10 +114,9 @@ accessed offers chronological and reverse chronological. No new permissions.
 Its own step in the dashboard, alongside the privacy fields, and the only reviewer-facing field CWS
 offers. Same content as AMO's reviewer notes, plus what changed in this version:
 
-    The source is plain ES modules, unminified and dependency-free; the uploaded zip is exactly
-    what is in the repository at the tagged commit. The same folder also runs unpacked in Edge and
-    Firefox — manifest.json intentionally declares both background.service_worker and
-    background.scripts for that reason; Chrome uses the service worker and ignores the scripts key.
+    The source is plain ES modules, unminified and dependency-free. The uploaded zip matches the
+    repository at the tagged commit except for manifest.json, where the packaging script removes
+    background.scripts, a key only Firefox uses.
 
     Changes in 1.7.0, all within the existing permissions and using no new APIs. The sort panel has a
     second "Order by" list for the "Then by" key, stored as one new boolean setting

@@ -2,8 +2,8 @@
 
 Copy-paste source for Microsoft Partner Center. Nothing here ships in the extension. Submit at
 <https://partner.microsoft.com/dashboard/microsoftedge/overview>, upload
-`dist/tab-marshal-<version>.zip`, built with `npm run package`. Edge accepts a Chrome-Web-Store-built
-package unchanged — same manifest, same zip.
+`dist/tab-marshal-<version>-chromium.zip`, built with `npm run package`. It is the same file the Chrome
+Web Store takes. Do not upload the Firefox zip: Partner Center rejects its `background.scripts` key.
 
 ---
 
@@ -110,10 +110,9 @@ carries it.
 Optional text box on the **Submit your extension** page, reached from the **Publish** button. Same
 content as the other two listings, plus what changed in this version:
 
-    The source is plain ES modules, unminified and dependency-free; the uploaded zip is exactly
-    what is in the repository at the tagged commit. manifest.json intentionally declares both
-    background.service_worker and background.scripts — Edge uses the service worker, the same as
-    Chrome; the scripts key is there only for Firefox, which loads the same folder unpacked.
+    The source is plain ES modules, unminified and dependency-free. The uploaded zip matches the
+    repository at the tagged commit except for manifest.json, where the packaging script removes
+    background.scripts, a key only Firefox uses.
 
     Changes in 1.7.0, all within the existing permissions and using no new APIs. The sort panel has a
     second "Order by" list for the "Then by" key, stored as one new boolean setting

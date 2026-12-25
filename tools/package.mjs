@@ -1,11 +1,17 @@
 /**
- * Builds the distributable zip.
+ * Builds the distributable zips.
  *
  *   node tools/package.mjs
  *
- * Writes dist/tab-marshal-<version>.zip containing only what the extension
- * needs, with manifest.json at the root — addons.mozilla.org and the Chrome
- * Web Store both reject a zip that nests everything inside a folder.
+ * Writes two archives containing only what the extension needs, with
+ * manifest.json at the root — the stores reject a zip that nests everything
+ * inside a folder:
+ *
+ *   dist/tab-marshal-<version>-chromium.zip   Chrome Web Store, Edge Add-ons
+ *   dist/tab-marshal-<version>-firefox.zip    addons.mozilla.org
+ *
+ * They differ only in the manifest. Firefox needs background.scripts, and Edge
+ * fails validation on a Manifest V3 package that has it.
  *
  * Written by hand rather than shelling out to a zip tool so the build works the
  * same on any platform and still needs no dependencies. Entries are added in a
@@ -51,7 +57,7 @@ function collect(entry) {
     .flatMap((child) => collect(join(entry, child)));
 }
 
-function buildZip(files) {
+function buildZip(files, manifestBytes) {
   const locals = [];
   const centrals = [];
   let offset = 0;
@@ -59,7 +65,7 @@ function buildZip(files) {
   for (const file of files) {
     // Zip entries always use forward slashes, whatever the host platform uses.
     const name = Buffer.from(file.split(sep).join('/'), 'utf8');
-    const raw = readFileSync(join(ROOT, file));
+    const raw = file === 'manifest.json' ? manifestBytes : readFileSync(join(ROOT, file));
     const deflated = deflateRawSync(raw, { level: 9 });
     // Storing beats deflating when the file is small or already compressed.
     const useDeflate = deflated.length < raw.length;
@@ -111,13 +117,18 @@ function buildZip(files) {
   return Buffer.concat([...locals, centralBuf, end]);
 }
 
-const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
+const committed = readFileSync(join(ROOT, 'manifest.json'));
+const manifest = JSON.parse(committed.toString('utf8'));
+const { scripts, ...background } = manifest.background;
+const chromium = Buffer.from(JSON.stringify({ ...manifest, background }, null, 2) + '\n');
+
 const files = INCLUDE.flatMap(collect);
-const zip = buildZip(files);
-
 mkdirSync(OUT_DIR, { recursive: true });
-const out = join(OUT_DIR, `tab-marshal-${manifest.version}.zip`);
-writeFileSync(out, zip);
 
-console.log(`${relative(ROOT, out)}  (${files.length} files, ${(zip.length / 1024).toFixed(1)} kB)`);
+for (const [target, manifestBytes] of [['chromium', chromium], ['firefox', committed]]) {
+  const zip = buildZip(files, manifestBytes);
+  const out = join(OUT_DIR, `tab-marshal-${manifest.version}-${target}.zip`);
+  writeFileSync(out, zip);
+  console.log(`${relative(ROOT, out)}  (${files.length} files, ${(zip.length / 1024).toFixed(1)} kB)`);
+}
 for (const f of files) console.log('  ' + f.split(sep).join('/'));

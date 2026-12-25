@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f8ecd8"/><g transform="translate(-15 -55)">
+<g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M112 262 C78 256 66 228 70 196" fill="none" stroke="#8f4320" stroke-width="20"/>
+  <g fill="#8f4320"><rect x="152" y="290" width="30" height="68" rx="15"/><rect x="318" y="290" width="30" height="68" rx="15"/></g>
+  <path d="M316 256 C338 232 340 190 362 172 L410 214 C396 236 392 262 388 280 C370 322 330 322 316 310 Z" fill="#b5592b"/>
+  <rect x="96" y="232" width="284" height="90" rx="45" fill="#b5592b"/>
+  <g fill="#b5592b"><rect x="116" y="286" width="34" height="78" rx="17"/><rect x="348" y="284" width="34" height="80" rx="17"/></g>
+  <g fill="#d98a4e"><rect x="116" y="343" width="46" height="21" rx="10.5"/><rect x="348" y="343" width="46" height="21" rx="10.5"/></g>
+  <path d="M344 192 C344 154 374 136 402 146 C420 152 428 166 440 178 L462 188 C478 195 478 218 460 223 C432 232 398 234 374 228 C354 222 344 210 344 192 Z" fill="#b5592b"/>
+  <path d="M410 208 C432 204 452 202 474 204 C474 214 469 220 460 223 C444 228 426 230 410 230 Z" fill="#d98a4e"/>
+  <path d="M370 157 C344 162 332 200 332 236 C332 264 344 278 360 274 C382 268 394 226 396 190 C397 166 388 154 370 157 Z" fill="#6e3117"/>
+  <circle cx="414" cy="176" r="8" fill="#2b1a12"/><circle cx="417" cy="173" r="2.5" fill="#fff"/>
+  <ellipse cx="470" cy="196" rx="13" ry="11" fill="#2b1a12"/>
+  <path d="M344 250 C360 262 382 262 398 250" fill="none" stroke="#2f6f73" stroke-width="15"/>
+  <circle cx="376" cy="271" r="9" fill="#f2b632"/>
+</g></g><text x="256" y="430" text-anchor="middle" font-family="Segoe UI Black, Segoe UI, sans-serif" font-weight="900" font-size="62" fill="#3b2115">Wiener<tspan fill="#2f6f73">Works</tspan></text></svg>

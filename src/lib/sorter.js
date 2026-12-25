@@ -18,6 +18,16 @@ export const CRITERIA = [
   { id: 'regex', label: 'Regular expression' }
 ];
 
+/**
+ * What the two directions are called for a criterion. "A → Z" means nothing for
+ * a time, so time criteria name the direction in time instead.
+ */
+export function orderLabels(criterion) {
+  return criterion === 'lastAccessed'
+    ? { asc: 'Chronological (oldest first)', desc: 'Reverse chronological (newest first)' }
+    : { asc: 'Ascending (A → Z)', desc: 'Descending (Z → A)' };
+}
+
 /** Order used when sorting groups by colour; also the fixed tabGroups colour enum. */
 export const COLOR_ORDER = ['grey', 'blue', 'cyan', 'green', 'yellow', 'orange', 'red', 'pink', 'purple'];
 
@@ -53,6 +63,7 @@ export const DEFAULT_SORT_OPTIONS = {
   primary: 'domain',
   secondary: 'title',
   descending: false,
+  secondaryDescending: false,
   /** 'all' | 'inside-groups' | 'ungrouped' */
   target: 'all',
   /** 'interleave' | 'first' | 'last' */
@@ -162,13 +173,18 @@ export function makeKeyCache(opts) {
  */
 export function makeTabComparator(opts, keyOf = makeKeyCache(opts)) {
   const dir = opts.descending ? -1 : 1;
+  const secondaryDir = opts.secondaryDescending ? -1 : 1;
   return (t1, t2) => {
     const r = compareKeysDirectional(keyOf(t1, opts.primary), keyOf(t2, opts.primary), dir);
     if (r !== 0) return r;
     if (opts.secondary && opts.secondary !== 'none' && opts.secondary !== opts.primary) {
-      // The secondary criterion always runs ascending, so "Z→A by domain, A→Z
-      // by title" is expressible.
-      const r2 = compareKeys(keyOf(t1, opts.secondary), keyOf(t2, opts.secondary));
+      // Each criterion has its own direction, so "domain A→Z, then newest
+      // first" is expressible.
+      const r2 = compareKeysDirectional(
+        keyOf(t1, opts.secondary),
+        keyOf(t2, opts.secondary),
+        secondaryDir
+      );
       if (r2 !== 0) return r2;
     }
     return (t1.index ?? 0) - (t2.index ?? 0);

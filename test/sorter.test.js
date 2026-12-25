@@ -5,6 +5,7 @@ import { getDomain, getHostname, getRegistrableDomain } from '../src/lib/keys.js
 import {
   makeKeyCache,
   makeTabComparator,
+  orderLabels,
   planSort,
   planToTabIds,
   prepareOptions,
@@ -255,4 +256,36 @@ test('a shared key cache does not change what a sort produces', () => {
   const standalone = [...list].sort(makeTabComparator(o)).map((t) => t.id);
   assert.deepEqual(planToTabIds(planSort(list, [], o)), standalone);
   assert.deepEqual(standalone, [2, 4, 3, 1]);
+});
+
+test('secondary criterion takes its own direction: newest first within a domain', () => {
+  const list = tabs([
+    [1, 'https://b.com/', NONE, { lastAccessed: 100 }],
+    [2, 'https://a.com/old', NONE, { lastAccessed: 200 }],
+    [3, 'https://a.com/new', NONE, { lastAccessed: 300 }]
+  ]);
+  const plan = planSort(
+    list,
+    [],
+    opts({ primary: 'domain', secondary: 'lastAccessed', descending: false, secondaryDescending: true })
+  );
+  assert.deepEqual(planToTabIds(plan), [3, 2, 1]);
+});
+
+test('the secondary direction does not follow the primary one', () => {
+  const list = tabs([
+    [1, 'https://a.com/x', NONE, { title: 'b' }],
+    [2, 'https://b.com/', NONE, { title: 'z' }],
+    [3, 'https://a.com/y', NONE, { title: 'a' }]
+  ]);
+  const plan = planSort(list, [], opts({ primary: 'domain', secondary: 'title', descending: true }));
+  assert.deepEqual(planToTabIds(plan), [2, 3, 1]);
+});
+
+test('order labels speak of time for Last accessed and of letters otherwise', () => {
+  assert.deepEqual(orderLabels('lastAccessed'), {
+    asc: 'Chronological (oldest first)',
+    desc: 'Reverse chronological (newest first)'
+  });
+  assert.deepEqual(orderLabels('domain'), { asc: 'Ascending (A → Z)', desc: 'Descending (Z → A)' });
 });

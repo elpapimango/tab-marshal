@@ -38,7 +38,7 @@ Tab Marshal puts a tab strip back in order, keeps duplicates under control, and 
 
 SORTING
 
-Sort by registrable domain (news.bbc.co.uk becomes bbc.co.uk), full hostname, whole URL, host + path, tab title, when the tab was last used, or a regular expression. Add a second criterion to break ties, so "domain A-Z, then title A-Z" is one click. Comparison is case-insensitive and digit-aware, so page2 comes before page10.
+Sort by registrable domain (news.bbc.co.uk becomes bbc.co.uk), full hostname, whole URL, host + path, tab title, when the tab was last used, or a regular expression. Add a second criterion to break ties, each with its own order, so "domain A-Z, then most recently used first" is one click. Comparison is case-insensitive and digit-aware, so page2 comes before page10.
 
 With a regular expression, the first capture group becomes the sort key — /browse/([A-Z]+-\d+) groups a wall of issue tabs by project. Tabs that do not match are parked at the end rather than scattered.
 
@@ -100,10 +100,23 @@ statement that the add-on transmits no user data. Leave the field blank unless A
 - Support site: `https://github.com/elpapimango/tab-marshal/issues`
 - Support email: optional. Anything entered here is public.
 
-## Version notes (1.6.0)
+## Version notes (1.7.0)
 
 *Paste into the Release Notes field. Plain text; AMO also accepts simple HTML if you'd rather
 bold the headings.*
+
+    A separate order for each sort key
+
+    "Sort tabs by" and "Then by" now each have their own "Order by". Until now there was one Order
+    setting, and it only applied to the first key; the second always ran A to Z. You can now sort by
+    domain A to Z and, within each domain, put the most recently used tab first.
+
+    When the key is Last accessed, the two choices are called Chronological (oldest first) and
+    Reverse chronological (newest first) instead of Ascending and Descending.
+
+    Saved settings carry over unchanged.
+
+Previous release (1.6.0):
 
     Faster sorting, settings that cannot get lost, and cookieless icons
 
@@ -128,51 +141,6 @@ bold the headings.*
 
     Also: a filter or sort pattern is no longer run against more than the first 2048 characters of a
     page's title, so a page cannot stall the extension with a very long one.
-
-Previous release (1.5.1):
-
-    Two more places that now respect your Zen spaces
-
-    1.5.0 kept sorting, reloading and the Duplicates panel inside the space you are looking at. Two
-    paths were missed, and this release fixes both.
-
-    The duplicate watch — the one that acts on new tabs by itself — was still comparing a new tab
-    against every space. Opening a page you already had open in another space could close the tab you
-    just opened, close the one in the other space, or switch you to it. It now only ever compares
-    against tabs you can see. It also counts "the last tab in this window", the case where it holds
-    back rather than closing, from the visible tabs, so a space showing a single tab is no longer
-    mistaken for a busy window.
-
-    Select could also pick up tabs from another space, and highlighting one would have pulled you out
-    of the space you were in.
-
-    Nothing else changed: no new permissions, no new options, and no difference at all on a browser
-    without hidden tabs.
-
-Previous release (1.5.0):
-
-    Every action stays inside your Zen space. Zen keeps every space's tabs in one window and hides
-    the ones belonging to other spaces; Tab Marshal never touches a hidden tab, so your other spaces
-    keep both their place in the tab strip and their own order. This also fixed sorting, which used
-    to pack the tabs it moved towards the front of the strip and so could drag them across a tab it
-    was meant to leave alone. The Sort panel shows a line confirming the behaviour when it detects
-    Zen, though the rule itself is not conditional on Zen — any Firefox extension can hide tabs.
-
-One thing to keep out of the listing: nsZenWorkspaces, Zen's own workspace controller, is
-browser-chrome JavaScript that no WebExtension can reach, and there is no supported API that names a
-space or lists them. The hidden-tab rule needs none. Useful if a user asks why the UI cannot name or
-target a space — not useful in release notes.
-
-Earlier release (1.4.0):
-
-    Auto-group. Build a list of rules — domain, hostname, URL, host + path or title, matched by
-    contains / is exactly / starts with / regex — each pointing at a named, coloured tab group. Rules
-    are checked top to bottom and the first match decides a tab's group; a tab that matches nothing
-    is left alone. Turn on "Automatically group new tabs as they open" to have it happen live, or
-    leave it off and press "Group tabs now" when you want it. It never pulls a tab out of a group you
-    put it in by hand. "Group tabs (saved rules)" is on the toolbar menu and on a tab's right-click
-    menu, without a keyboard shortcut; assign one from about:addons, gear icon, Manage Extension
-    Shortcuts.
 
 ## Screenshots
 

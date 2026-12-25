@@ -61,7 +61,7 @@ Two things worth being straight about:
 
 ## Sorting
 
-Pick a **primary** criterion, an optional **secondary** tiebreaker, and a direction:
+Pick a **primary** criterion and an optional **secondary** tiebreaker, each with its own order:
 
 | Criterion | Key used |
 | --- | --- |
@@ -70,14 +70,16 @@ Pick a **primary** criterion, an optional **secondary** tiebreaker, and a direct
 | Full URL | The URL as-is |
 | Host + path | `example.com/docs/api` — clusters sections of a site |
 | Tab title | The tab's title |
-| Last accessed | When the tab was last active (use *Descending* for most-recent-first) |
+| Last accessed | When the tab was last active (use *Reverse chronological* for most-recent-first) |
 | Regular expression | See below |
 
 Notes on behaviour:
 
 - Comparison is case-insensitive and digit-aware, so `page2` sorts before `page10`.
-- Descending reverses the **primary** criterion only, so "domain Z→A, then title A→Z" is
-  expressible.
+- The two orders are independent, so "domain A→Z, then most recently used first" is expressible.
+  For *Last accessed* the choices read *Chronological* and *Reverse chronological*.
+- The second criterion only decides between tabs the first one ties. Last-accessed times are all
+  different, so put *Last accessed* second rather than first.
 - Browser pages (`edge://`, `about:`, `file://`) collapse to their scheme under *Domain*, so they
   cluster together instead of scattering.
 - Pinned tabs are sorted among themselves and stay at the front, as the browser requires.

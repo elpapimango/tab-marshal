@@ -2,16 +2,15 @@
 
 Known work, deliberately not done. Nothing here is blocking and nothing is user-visible.
 
-Last reviewed: 2026-08-21, at 1.6.0.
+Last reviewed: 2026-12-25, at 1.7.0.
 
-## Before the 1.6.0 store submission
+## Before the 1.7.0 store submission
 
-- [ ] **Recapture `store/screenshots/4-duplicates.png` and `5-reload.png`.** Both are rows of
-      favicons, and 1.6.0 fetches those without cookies — a sample site that declines an anonymous
-      request now shows a coloured monogram instead of its icon. The layout is unchanged, so the
-      existing shots are not wrong, but they no longer match a fresh run. No other panel is affected.
-- [ ] **Upload `dist/tab-marshal-1.6.0.zip`** to AMO, the Chrome Web Store and Partner Center. The
-      release notes and the reviewer / certification text are already written in `store/`.
+- [ ] **Recapture `store/screenshots/1-sort.png`.** The Sort panel now has two "Order by" rows.
+- [ ] **Recapture `4-duplicates.png` and `5-reload.png`** (outstanding since 1.6.0): favicons are
+      fetched without cookies, so some sample sites show a monogram instead.
+- [ ] **Upload `dist/tab-marshal-1.7.0.zip`** to AMO, the Chrome Web Store and Partner Center. The
+      release notes and the reviewer / certification text are written in `store/`.
 
 ## Still deferred
 

@@ -52,13 +52,21 @@
       </p>
 
       <div class="row">
+        <label for="direction">Order by</label>
+        <select id="direction">
+          <option value="asc">Ascending (A → Z)</option>
+          <option value="desc">Descending (Z → A)</option>
+        </select>
+      </div>
+
+      <div class="row">
         <label for="secondary">Then by</label>
         <select id="secondary"></select>
       </div>
 
-      <div class="row">
-        <label for="direction">Order</label>
-        <select id="direction">
+      <div class="row" id="secondary-direction-row" hidden>
+        <label for="secondaryDirection">Order by</label>
+        <select id="secondaryDirection">
           <option value="asc">Ascending (A → Z)</option>
           <option value="desc">Descending (Z → A)</option>
         </select>

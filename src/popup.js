@@ -1,5 +1,5 @@
 import { api, isFirefox, isZen, hasTabGroups } from './lib/browser.js';
-import { CRITERIA } from './lib/sorter.js';
+import { CRITERIA, orderLabels } from './lib/sorter.js';
 import { MATCH_MODES } from './lib/duplicates.js';
 import { DUPLICATE_ACTIONS } from './lib/watch.js';
 import { SELECTIONS, SELECT_SOURCES, FILTER_FIELDS, FILTER_MODES } from './lib/select.js';
@@ -27,6 +27,8 @@ const el = {
   primary: $('primary'),
   secondary: $('secondary'),
   direction: $('direction'),
+  secondaryDirection: $('secondaryDirection'),
+  secondaryDirectionRow: $('secondary-direction-row'),
   target: $('target'),
   groupBox: $('group-box'),
   groupPlacement: $('groupPlacement'),
@@ -187,6 +189,7 @@ function applySettingsToUi() {
   el.primary.value = s.primary;
   el.secondary.value = s.secondary || 'none';
   el.direction.value = s.descending ? 'desc' : 'asc';
+  el.secondaryDirection.value = s.secondaryDescending ? 'desc' : 'asc';
   el.target.value = s.target;
   el.groupPlacement.value = s.groupPlacement;
   el.groupOrderBy.value = s.groupOrderBy;
@@ -237,6 +240,7 @@ function readUi() {
       primary: el.primary.value,
       secondary: el.secondary.value,
       descending: el.direction.value === 'desc',
+      secondaryDescending: el.secondaryDirection.value === 'desc',
       target: el.target.value,
       groupPlacement: el.groupPlacement.value,
       groupOrderBy: el.groupOrderBy.value,
@@ -289,11 +293,21 @@ function readUi() {
   };
 }
 
+function labelOrder(select, criterion) {
+  const labels = orderLabels(criterion);
+  for (const option of select.options) option.textContent = labels[option.value];
+}
+
 function refreshConditionalUi() {
   const usesRegex = el.primary.value === 'regex' || el.secondary.value === 'regex';
   el.regexRow.hidden = !usesRegex;
   el.regexOpts.hidden = !usesRegex;
   el.regexHint.hidden = !usesRegex;
+  // A tiebreaker that is absent, or repeats the first key, has no order to pick.
+  el.secondaryDirectionRow.hidden =
+    el.secondary.value === 'none' || el.secondary.value === el.primary.value;
+  labelOrder(el.direction, el.primary.value);
+  labelOrder(el.secondaryDirection, el.secondary.value);
   // Group placement only means anything when whole blocks may be reordered.
   el.groupBox.disabled = el.target.value !== 'all';
 
